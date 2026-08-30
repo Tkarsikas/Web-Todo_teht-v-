@@ -10,7 +10,7 @@ function App() {
   const [tasks, setTasks] = useState([])
 
   useEffect(() => {
-    axios.get(`${apiUrl}/tasks`)
+    axios.get(`${apiUrl}`)
       .then(response => {
         setTasks(response.data)
       })
