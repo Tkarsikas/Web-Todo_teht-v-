@@ -15,7 +15,7 @@ router.get('/', (req, res, next) => {
 router.post('/tasks', (req, res) => {
     const { task } = req.body
     if(!task) {
-        return res.status(400).json({error: 'Task is required'})
+        return (res.status(400).json({error: 'can not create task without description'}))   
     }
     pool.query('INSERT INTO task (description) VALUES ($1) returning *', [task.description], 
         (err, result) => {
@@ -27,7 +27,7 @@ router.post('/tasks', (req, res) => {
 })
 
 
-router.delete('/:id', (req, res,next) => {
+router.delete('/tasks/:id', (req, res,next) => {
     const { id } = req.params
     pool.query('delete from task WHERE id = $1',
         [id],
