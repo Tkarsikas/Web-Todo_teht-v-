@@ -1,0 +1,140 @@
+{
+  "adult": false,
+  "backdrop_path": "/example_backdrop.jpg",
+  "belongs_to_collection": {
+    "id": 12345,
+    "name": "Example Collection",
+    "poster_path": "/collection_poster.jpg",
+    "backdrop_path": "/collection_backdrop.jpg"
+  },
+  "budget": 165000000,
+  "genres": [
+    {
+      "id": 878,
+      "name": "Science Fiction"
+    },
+    {
+      "id": 12,
+      "name": "Adventure"
+    }
+  ],
+  "homepage": "https://www.example.com",
+  "id": 157336,
+  "imdb_id": "tt0816692",
+  "original_language": "en",
+  "original_title": "Interstellar",
+  "overview": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+  "popularity": 83.5,
+  "poster_path": "/poster.jpg",
+  "production_companies": [
+    {
+      "id": 999,
+      "logo_path": "/logo.png",
+      "name": "Example Studio",
+      "origin_country": "US"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "US",
+      "name": "United States of America"
+    }
+  ],
+  "release_date": "2014-11-07",
+  "revenue": 773312399,
+  "runtime": 169,
+  "spoken_languages": [
+    {
+      "english_name": "English",
+      "iso_639_1": "en",
+      "name": "English"
+    }
+  ],
+  "status": "Released",
+  "tagline": "Mankind was born on Earth. It was never meant to die here.",
+  "title": "Interstellar",
+  "video": false,
+  "vote_average": 8.4,
+  "vote_count": 26321,
+  "credits": {
+    "cast": [
+      {
+        "adult": false,
+        "gender": 2,
+        "id": 1023139,
+        "known_for_department": "Acting",
+        "name": "Matthew McConaughey",
+        "original_name": "Matthew McConaughey",
+        "popularity": 18.4,
+        "profile_path": "/profile.jpg",
+        "cast_id": 1,
+        "character": "Cooper",
+        "credit_id": "52fe4b2ec3a36847f82b4f3b",
+        "order": 0
+      }
+    ],
+    "crew": [
+      {
+        "adult": false,
+        "gender": 2,
+        "id": 50217,
+        "known_for_department": "Directing",
+        "name": "Christopher Nolan",
+        "original_name": "Christopher Nolan",
+        "popularity": 10.5,
+        "profile_path": "/director.jpg",
+        "credit_id": "52fe4b2ec3a36847f82b4f31",
+        "department": "Directing",
+        "job": "Director"
+      }
+    ]
+  },
+  "images": {
+    "backdrops": [
+      {
+        "aspect_ratio": 1.777,
+        "height": 1080,
+        "iso_639_1": null,
+        "file_path": "/backdrop_1.jpg",
+        "vote_average": 5.388,
+        "vote_count": 10,
+        "width": 1920
+      }
+    ],
+    "posters": [
+      {
+        "aspect_ratio": 0.667,
+        "height": 1500,
+        "iso_639_1": "en",
+        "file_path": "/poster_1.jpg",
+        "vote_average": 5.52,
+        "vote_count": 20,
+        "width": 1000
+      }
+    ]
+  },
+  "videos": {
+    "results": [
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Official Trailer",
+        "key": "zSWdZVtXT7E",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": true,
+        "published_at": "2014-10-12T00:00:00.000Z",
+        "id": "5c4a1a0f0e0a2666d2d6a3f5"
+      }
+    ]
+  },
+  "external_ids": {
+    "id": 157336,
+    "imdb_id": "tt0816692",
+    "wikidata_id": "Q1349889",
+    "facebook_id": null,
+    "instagram_id": null,
+    "twitter_id": null
+  }
+}
