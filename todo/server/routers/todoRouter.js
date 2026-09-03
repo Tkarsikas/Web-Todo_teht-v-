@@ -46,7 +46,7 @@ router.delete('/:id', auth, (req, res,next) => {
     })
 })
 
-router.use((err,req,res,next) => {
+router.use((err,req,res) => {
     const statusCode = err.status || 500
     res.status(statusCode).json({
         error: {
