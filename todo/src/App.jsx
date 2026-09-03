@@ -10,7 +10,7 @@ function App() {
   const [tasks, setTasks] = useState([])
 
   useEffect(() => {
-    axios.get(`${apiUrl}`)
+    axios.get(`${apiUrl}/tasks`)
       .then(response => {
         setTasks(response.data)
       })
@@ -22,7 +22,7 @@ function App() {
   const addTask = (e) => {
     e.preventDefault()
     const newTask = { description: task}
-    axios.post(`${apiUrl}/tasks`, { task: newTask})
+    axios.post(`${apiUrl}/tasks/tasks`, { task: newTask})
     .then(response => {
       setTasks(currentTasks => [...currentTasks, response.data])
       setTask('')
@@ -62,29 +62,3 @@ return (
 )
 }
 export default App
-          //this was to create list of tasks only in frontend "todo 1"
-          // const addTask = (event) => {
-          //     event.preventDefault()
-          //     const description = task.trim()
-          //     if (!description) return
-          //     setTasks(currentTasks => [...currentTasks, description])
-          //     setTask('')
-          //   }
-          //   const deleteTask = (deleted) => {
-          //       setTasks(currentTasks => currentTasks.filter(item => item !== deleted))
-          //     }
-
-      // <ul>
-      //   {
-      //     tasks.map(item => (
-      //       <li key={item}>
-      //         {item}
-      //       <button 
-      //         className='delete-button'
-      //         onClick={() => deleteTask(item)}>
-      //         Delete
-      //       </button>
-      //       </li>
-      //     ))
-      //   }
-      // </ul>
