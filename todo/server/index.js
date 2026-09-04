@@ -2,7 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import todoRouter from './routers/todoRouter.js'
 import userRouter from './routers/userRouter.js'
-import { errorHandler } from './controllers/ErrorHandler.js'
+import { errorHandler } from './middleware/ErrorHandler.js'
 
 const port = process.env.PORT || 3001
 
