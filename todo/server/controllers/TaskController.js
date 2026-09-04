@@ -15,8 +15,6 @@ const createTask = async (req, res, next) => {
         const description = req.body.task?.description?.trim()
 
         if(!description){
-            // const error = new Error("Task description is required")
-            // error.status(400)
             return next(new ApiError('Task description is required', 400))
         }
 

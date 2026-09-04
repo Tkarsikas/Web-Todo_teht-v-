@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import todoRouter from './routers/todoRouter.js'
 import userRouter from './routers/userRouter.js'
+import { errorHandler } from './controllers/ErrorHandler.js'
 
 const port = process.env.PORT || 3001
 
@@ -14,5 +15,6 @@ app.use(express.urlencoded({extended: false}))
 app.use('/tasks',todoRouter)
 app.use('/users', userRouter)
 
+app.use(errorHandler)
 
 app.listen(port)
