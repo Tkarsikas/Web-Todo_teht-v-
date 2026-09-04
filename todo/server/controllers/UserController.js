@@ -1,10 +1,11 @@
-import { signIn } from '../models/user.js'
+import { signIn, signUp } from '../models/user.js'
 import { ApiError } from '../helper/apiError.js'
-import { compare } from 'bcrypt'
+import { compare, hash } from 'bcrypt'
 import jwt from 'jsonwebtoken'
 
 
 const { sign } = jwt
+
 const signin = async (req, res, next) => {
     try{
         const email = req.body.user?.email?.trim().toLowerCase()
@@ -32,4 +33,20 @@ const signin = async (req, res, next) => {
 
 }
 
-export { signin }
+const signup = async (req, res, next) => {
+    try{
+        const email = req.body.user?.email?.trim().toLowerCase()
+        const password = req.body.user?.password
+
+    if(!email || !password){
+        return next(new ApiError ('email and password are required', 400))
+    }
+    const hashedPassword = await hash(password, 10)
+    const result = await signUp(email, hashedPassword)
+    return res.status(201).json(result.rows[0])
+    }catch (error){
+        return next(error)
+    }
+}
+
+export { signin, signup }

@@ -1,33 +1,31 @@
 import { Router } from 'express'
-import { hash } from 'bcrypt'
-import { pool } from '../helper/db.js'
-import { signin } from '../controllers/UserController.js'
+import { signin,signup } from '../controllers/UserController.js'
 
 const router = Router()
 
 router.post('/signin', signin)
-
-router.post('/signup', async (req, res, next) => {
-    try {
-        const email = req.body.user?.email?.trim().toLowerCase()
-        const password = req.body.user?.password
-        if(!email || !password){
-            const error = new Error('Email and password are required')
-            error.status = 400
-            return next(error)
-        }
-        const hashedPassword = await hash(password, 10)
-        const result = await pool.query(
-            'INSERT INTO account (email, password) VALUES ($1, $2) RETURNING id, email',
-            [email, hashedPassword],
-        )
-        return res.status(201).json(result.rows[0])
-    } catch (error) {
-        return next(error)
-    }
-})
+router.post('/signup', signup)
 
 export default router
+// router.post('/signup', async (req, res, next) => {
+//     try {
+//         const email = req.body.user?.email?.trim().toLowerCase()
+//         const password = req.body.user?.password
+//         if(!email || !password){
+//             const error = new Error('Email and password are required')
+//             error.status = 400
+//             return next(error)
+//         }
+//         const hashedPassword = await hash(password, 10)
+//         const result = await pool.query(
+//             'INSERT INTO account (email, password) VALUES ($1, $2) RETURNING id, email',
+//             [email, hashedPassword],
+//         )
+//         return res.status(201).json(result.rows[0])
+//     } catch (error) {
+//         return next(error)
+//     }
+// })
 // router.post('/signin', async (req, res, next) => {
 //     try{
 //         const email = req.body.user?.email?.trim().toLowerCase()

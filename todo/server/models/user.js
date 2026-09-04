@@ -1,7 +1,7 @@
 import { pool } from '../helper/db.js'
 
-const signUp = async (email, password) => {
-    return await pool.query('INSERT INTO account (email, password) VALUES ($1, $2) RETURNING id, email', [email, password])
+const signUp = async (email, hashedPassword) => {
+    return await pool.query('INSERT INTO account (email, password) VALUES ($1, $2) RETURNING id, email', [email, hashedPassword])
 }
 
 const signIn = async (email) => {
